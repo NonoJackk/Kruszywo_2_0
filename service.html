@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oferta i Kalkulator | Kruszywo Sp. z o. o.</title>
+    <meta name="description" content="Szeroki wybór kruszyw: piaski, żwiry, grysy i kamień norweski. Sprawdź naszą ofertę i skorzystaj z kalkulatora zapotrzebowania.">
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Tailwind CSS (via CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Shared Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#002851',
+                            main: '#0099cc',
+                            light: '#00BFFF',
+                            accent: '#ED982A',
+                            gray: '#F7FDFF',
+                        }
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to right bottom, rgba(0, 40, 81, 0.9), rgba(0, 153, 204, 0.8))",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        
+    </style>
+</head>
+<body class="font-sans text-slate-700 antialiased bg-slate-50 flex flex-col min-h-screen">
+
+    <!-- Navigation (Consistent with Index) -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-2 glass-nav text-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="index.html" class="flex-shrink-0 flex items-center gap-3 group">
+                    <img id="nav-logo" 
+                         src="Images/logo.png" 
+                         alt="Kruszywo Sp. z o.o." 
+                         class="h-12 w-auto transition-all duration-300">
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html" class="hover:text-brand-main transition-colors font-medium">Strona Główna</a>
+                    <a href="about.html" class="hover:text-brand-main transition-colors font-medium">O Nas</a>
+                    <a href="service.html" class="text-brand-main font-bold transition-colors">Oferta</a>
+                    <a href="gallery.html" class="hover:text-brand-main transition-colors font-medium">Realizacje</a>
+                    <a href="contact.html" class="bg-brand-accent hover:bg-orange-600 text-white px-5 py-2 rounded-full font-semibold transition-all shadow-md transform hover:scale-105">
+                        Kontakt
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-800 hover:text-brand-main focus:outline-none">
+                        <i data-lucide="menu" class="w-8 h-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white shadow-xl border-t border-gray-100">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="index.html" class="block px-3 py-3 rounded-md text-base font-medium hover:bg-brand-gray hover:text-brand-main">Strona Główna</a>
+                <a href="about.html" class="block px-3 py-3 rounded-md text-base font-medium hover:bg-brand-gray hover:text-brand-main">O Nas</a>
+                <a href="service.html" class="block px-3 py-3 rounded-md text-base font-medium hover:bg-brand-gray hover:text-brand-main">Oferta</a>
+                <a href="gallery.html" class="block px-3 py-3 rounded-md text-base font-medium hover:bg-brand-gray hover:text-brand-main">Realizacje</a>
+                <a href="contact.html" class="block px-3 py-3 rounded-md text-base font-medium text-brand-accent font-bold">Kontakt</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="pt-32 pb-16 bg-brand-dark relative overflow-hidden text-center text-white">
+        <div class="absolute inset-0 bg-hero-pattern opacity-90 z-0"></div>
+        <!-- Background Image Fallback -->
+        <div class="absolute inset-0 z-0 bg-cover bg-center opacity-30 mix-blend-overlay" style="background-image: url('https://images.unsplash.com/photo-1518709386760-498c0b4d45d3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');"></div>
+        
+        <div class="relative z-10 max-w-4xl mx-auto px-4">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Nasza Oferta</h1>
+            <div class="w-24 h-1 bg-brand-accent mx-auto rounded"></div>
+            <p class="mt-6 text-xl text-slate-200 max-w-2xl mx-auto">
+                Najwyższej jakości kruszywa, transport i kompleksowe usługi budowlane.
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        
+        <!-- Calculator Section (Promoted to Top) -->
+        <section class="py-12 -mt-8 relative z-20 px-4">
+            <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden border-t-8 border-brand-accent">
+                <div class="flex flex-col md:flex-row">
+                    <!-- Calculator Inputs -->
+                    <div class="p-8 md:w-3/5">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="bg-brand-accent p-2 rounded-lg text-white">
+                                <i data-lucide="calculator" class="w-6 h-6"></i>
+                            </div>
+                            <h2 class="text-2xl font-bold text-slate-800">Kalkulator Zapotrzebowania</h2>
+                        </div>
+                        <p class="text-slate-600 mb-6 text-sm">Wprowadź wymiary powierzchni, aby oszacować ilość potrzebnego materiału.</p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Długość (m)</label>
+                                <input type="number" id="calc-length" placeholder="np. 10" step="0.1" min="0" oninput="calculate()" class="w-full px-4 py-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-brand-main focus:border-brand-main outline-none transition-all bg-slate-50 font-bold text-slate-800">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Szerokość (m)</label>
+                                <input type="number" id="calc-width" placeholder="np. 5" step="0.1" min="0" oninput="calculate()" class="w-full px-4 py-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-brand-main focus:border-brand-main outline-none transition-all bg-slate-50 font-bold text-slate-800">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Grubość warstwy (cm)</label>
+                                <input type="number" id="calc-depth" placeholder="np. 15" step="1" min="0" oninput="calculate()" class="w-full px-4 py-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-brand-main focus:border-brand-main outline-none transition-all bg-slate-50 font-bold text-slate-800">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Materiał</label>
+                                <select id="calc-type" onchange="calculate()" class="w-full px-4 py-3 border border-slate-200 rounded-lg focus:ring-2 focus:ring-brand-main focus:border-brand-main outline-none transition-all bg-white font-medium text-slate-700 appearance-none cursor-pointer">
+                                    <option value="1.6">Piasek (1.6 t/m³)</option>
+                                    <option value="1.7">Żwir (1.7 t/m³)</option>
+                                    <option value="1.8">Kamień/Grys (1.8 t/m³)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calculator Results -->
+                    <div class="bg-brand-dark p-8 md:w-2/5 flex flex-col justify-center text-white relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+                        
+                        <h3 class="text-white/70 text-sm font-bold uppercase tracking-wider mb-6">Wynik Szacunkowy</h3>
+                        
+                        <div class="mb-6">
+                            <span class="block text-white/60 text-sm mb-1">Objętość</span>
+                            <div class="flex items-baseline gap-2">
+                                <span id="res-volume" class="text-4xl font-mono font-bold text-brand-light">0.00</span>
+                                <span class="text-xl">m³</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-8 pt-6 border-t border-white/10">
+                            <span class="block text-white/60 text-sm mb-1">Szacowana Waga</span>
+                            <div class="flex items-baseline gap-2">
+                                <span id="res-weight" class="text-5xl font-mono font-bold text-brand-accent">0.00</span>
+                                <span class="text-2xl text-brand-accent">TON</span>
+                            </div>
+                        </div>
+
+                        <button onclick="scrollToContact()" class="w-full py-3 bg-white text-brand-dark font-bold rounded-lg hover:bg-brand-accent hover:text-white transition-all shadow-lg flex items-center justify-center gap-2">
+                            Zamów ten materiał <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                        <p class="mt-4 text-xs text-center text-white/40 italic">*Wynik zależy od wilgotności i zagęszczenia.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Materials Section -->
+        <section class="py-16 bg-brand-gray" id="materials">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-brand-dark">Kruszywa Budowlane</h2>
+                    <p class="text-slate-600 mt-2">Wybierz materiał, aby zobaczyć szczegóły</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="materials-grid">
+                    <!-- Items generated by JS below but hardcoded structure for reference -->
+                    <!-- Card Template -->
+                    <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 group cursor-pointer overflow-hidden border border-slate-100" onclick="openModal('piasek02')">
+                        <div class="h-48 overflow-hidden relative">
+                            <!-- Fallback to Unsplash if local image missing -->
+                            <img src="Images/Kruszywa/piasek_0-2.jpg" onerror="this.src='https://images.unsplash.com/photo-1605112188200-a544dfa80693?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'" alt="Piasek 0/2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-brand-dark mb-2">Piasek 0/2</h3>
+                            <p class="text-slate-500 text-sm mb-4 line-clamp-2">Idealny do murowania, tynkowania oraz jako podsypka.</p>
+                            <span class="inline-flex items-center text-brand-main font-semibold text-sm group-hover:gap-2 transition-all">
+                                Szczegóły <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Repeat cards for other items (using JS to keep it clean) -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Transport Section -->
+        <section class="py-16 bg-white" id="transport">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-brand-dark">Opcje Transportu</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Pickup -->
+                    <div class="p-6 rounded-xl bg-slate-50 border border-slate-100 hover:border-brand-main transition-colors text-center group">
+                        <div class="w-16 h-16 mx-auto bg-white rounded-full shadow-md flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="package-open" class="w-8 h-8 text-brand-main"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">Odbiór Osobisty</h3>
+                        <p class="text-slate-600 text-sm">Możliwość odbioru własnym transportem bezpośrednio z naszej żwirowni.</p>
+                    </div>
+
+                    <!-- Trailer -->
+                    <div class="p-6 rounded-xl bg-slate-50 border border-slate-100 hover:border-brand-main transition-colors text-center group">
+                        <div class="w-16 h-16 mx-auto bg-white rounded-full shadow-md flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="truck" class="w-8 h-8 text-brand-accent"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">Mały Transport</h3>
+                        <p class="text-slate-600 text-sm">Dostawy mniejszych ilości przyczepą lub małą wywrotką.</p>
+                    </div>
+
+                    <!-- Dump Truck -->
+                    <div class="p-6 rounded-xl bg-slate-50 border border-slate-100 hover:border-brand-main transition-colors text-center group">
+                        <div class="w-16 h-16 mx-auto bg-white rounded-full shadow-md flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="container" class="w-8 h-8 text-brand-dark"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">Transport Ciężarowy</h3>
+                        <p class="text-slate-600 text-sm">Wywrotki wielotonażowe dla dużych inwestycji drogowych.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+        <!-- Stats / Trusted By Section -->
+        <section class="py-16 bg-brand-dark text-white relative overflow-hidden">
+            <!-- Decoration -->
+            <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+            <div class="absolute bottom-0 left-0 w-32 h-32 bg-brand-accent/10 rounded-full translate-y-1/2 -translate-x-1/2"></div>
+    
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-12">
+                    <h3 class="text-2xl md:text-3xl font-bold mb-2">Zaufali nam najlepsi</h3>
+                    <p class="text-slate-300">Współpracujemy z inwestorami i samorządami w całej Polsce</p>
+                </div>
+    
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-white/20">
+                    <div class="p-4">
+                        <div class="text-5xl font-bold text-brand-accent mb-2 font-mono">30+</div>
+                        <div class="text-sm uppercase tracking-wider">Obsłużonych Gmin</div>
+                    </div>
+                    <div class="p-4">
+                        <div class="text-5xl font-bold text-brand-main mb-2 font-mono">150+</div>
+                        <div class="text-sm uppercase tracking-wider">Inwestycji</div>
+                    </div>
+                    <div class="p-4">
+                        <div class="text-5xl font-bold text-white mb-2 font-mono">35</div>
+                        <div class="text-sm uppercase tracking-wider">Lat Doświadczenia</div>
+                    </div>
+                </div>
+    
+                <!-- Partner Logos -->
+            <div class="mt-16 flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-70 hover:opacity-100 transition-opacity duration-500">
+                <!-- Logo 1 -->
+                <div class="group relative">
+                    <img src="Images/logo.png" alt="Partner 1" class="h-10 md:h-12 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-110">
+                </div>
+                <!-- Logo 2 -->
+                <div class="group relative">
+                    <img src="Images/logo.png" alt="Partner 2" class="h-10 md:h-12 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-110">
+                </div>
+                <!-- Logo 3 -->
+                <div class="group relative">
+                    <img src="Images/logo.png" alt="Partner 3" class="h-10 md:h-12 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-110">
+                </div>
+                <!-- Logo 4 -->
+                <div class="group relative">
+                    <img src="Images/logo.png" alt="Partner 4" class="h-10 md:h-12 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-110">
+                </div>
+                <!-- Logo 5 -->
+                <div class="group relative">
+                    <img src="Images/logo.png" alt="Partner 5" class="h-10 md:h-12 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-110">
+                </div>
+            </div>
+            </div>
+        </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 text-center md:text-left">
+                <!-- Column 1 -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4 flex items-center justify-center md:justify-start gap-2">
+                        KRUSZYWO Sp. z o.o.
+                    </h4>
+                    <p class="text-sm">
+                        Profesjonalizm, doświadczenie i nowoczesny sprzęt. </br> Twój zaufany partner na Pomorzu.
+                    </p>
+                </div>
+                <!-- Column 2 -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4">Dane Firmowe</h4>
+                    <p class="text-sm">NIP: 8411348795</p>
+                    <p class="text-sm">ul. Długa 4B, 84-223 Linia</p>
+                </div>
+                <!-- Column 3 -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4">Linki</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="about.html" class="hover:text-brand-main transition-colors">O nas</a></li>
+                        <li><a href="service.html" class="hover:text-brand-main transition-colors">Oferta</a></li>
+                        <li><a href="gallery.html" class="hover:text-brand-main transition-colors">Realizacje</a></li>
+                        <li><a href="contact.html" class="hover:text-brand-main transition-colors">Kariera</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-xs">&copy; 2026 Kruszywo Sp. z o. o. Wszelkie prawa zastrzeżone.</p>
+                <p class="text-xs mt-2 md:mt-0 opacity-50">Projekt: Konrad Grubba</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="fixed inset-0 z-[100] hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm transition-opacity opacity-0" id="modal-backdrop"></div>
+
+        <div class="fixed inset-0 z-10 overflow-y-auto">
+            <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+                <!-- Modal Panel -->
+                <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-lg opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95" id="modal-panel">
+                    
+                    <div class="relative h-48 sm:h-64">
+                        <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                        <button type="button" onclick="closeModal()" class="absolute top-4 right-4 bg-white/90 rounded-full p-2 text-slate-600 hover:text-brand-dark hover:bg-white transition-all shadow-lg">
+                            <i data-lucide="x" class="w-6 h-6"></i>
+                        </button>
+                    </div>
+
+                    <div class="px-6 py-6">
+                        <h3 class="text-2xl font-bold leading-6 text-brand-dark mb-2" id="modal-title">Nazwa Produktu</h3>
+                        <div class="mt-2">
+                            <p class="text-sm text-slate-500 mb-4" id="modal-desc">Opis produktu...</p>
+                            
+                            <div class="bg-brand-gray p-4 rounded-lg mb-6 border border-brand-main/20">
+                                <h4 class="text-xs font-bold text-brand-main uppercase mb-2">Zastosowanie:</h4>
+                                <ul class="text-sm text-slate-700 list-disc list-inside space-y-1" id="modal-uses">
+                                    <li>Zastosowanie 1</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-50 px-6 py-4 sm:flex sm:flex-row-reverse sm:px-6 gap-3">
+                        <a href="contact.html" class="inline-flex w-full justify-center rounded-md bg-brand-main px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-sky-600 sm:w-auto items-center gap-2">
+                            <i data-lucide="phone" class="w-4 h-4"></i> Zapytaj o cenę
+                        </a>
+                        <button type="button" onclick="closeModal()" class="mt-3 inline-flex w-full justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 hover:bg-slate-50 sm:mt-0 sm:w-auto">
+                            Zamknij
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logic Script -->
+    <script>
+        lucide.createIcons();
+
+        // 1. Calculator Logic
+        function calculate() {
+            const l = parseFloat(document.getElementById('calc-length').value) || 0;
+            const w = parseFloat(document.getElementById('calc-width').value) || 0;
+            const d = parseFloat(document.getElementById('calc-depth').value) || 0;
+            const density = parseFloat(document.getElementById('calc-type').value) || 1.6;
+
+            // Volume in m3 (depth is in cm)
+            const vol = l * w * (d / 100);
+            // Weight in Tons
+            const weight = vol * density;
+
+            // Animate values slightly for effect (simplified here)
+            document.getElementById('res-volume').innerText = vol.toFixed(2);
+            document.getElementById('res-weight').innerText = weight.toFixed(2);
+        }
+
+        // 2. Data Source for Materials
+        const products = [
+            { id: 'piasek02', title: 'Piasek 0/2', img: 'Images/Kruszywa/piasek_0-2.jpg', desc: 'Drobny piasek płukany. Idealny do zapraw murarskich, tynkarskich oraz jako podsypka pod kostkę.', uses: ['Zaprawy murarskie', 'Tynki', 'Podsypka', 'Piaskownice'], fallback: 'https://images.unsplash.com/photo-1621260636465-9856cc65d787?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80' },
+            { id: 'piasek03', title: 'Piasek 0/3', img: 'Images/Kruszywa/piasek_0-3.jpg', desc: 'Piasek o nieco grubszej frakcji. Stosowany w budownictwie ogólnym i drogownictwie.', uses: ['Wylewki betonowe', 'Produkcja prefabrykatów', 'Stabilizacja gruntu'], fallback: 'https://images.unsplash.com/photo-1605112188200-a544dfa80693?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80' },
+            { id: 'zwir28', title: 'Żwir 2/8', img: 'Images/Kruszywa/zwir_2-8.jpg', desc: 'Naturalne kruszywo o frakcji kamyków od 2 do 8mm. Świetne do drenażu.', uses: ['Drenaż opaskowy', 'Ozdoba ogrodowa', 'Dodatek do betonu'], fallback: 'https://images.unsplash.com/photo-1524235283628-98e3df313c05?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80' },
+            { id: 'zwir816', title: 'Żwir 8/16', img: 'Images/Kruszywa/zwir_8-16.jpg', desc: 'Grubszy żwir, często stosowany jako materiał filtracyjny lub dekoracyjny.', uses: ['Drenaże ciężkie', 'Opaski wokół domu', 'Oczka wodne'], fallback: 'https://images.unsplash.com/photo-1615392038622-777e8b61e2f7?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80' },
+            { id: 'grys28', title: 'Grys 2/8', img: 'Images/Kruszywa/grys_2-8.jpg', desc: 'Kruszywo łamane o ostrych krawędziach. Doskonale się klinuje.', uses: ['Produkcja betonu', 'Podbudowa dróg', 'Nawierzchnie alejek'], fallback: 'https://images.unsplash.com/photo-1596631835368-e4b9c1f6c77d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80' },
+            { id: 'grys811', title: 'Grys 8/11', img: 'Images/Kruszywa/grys_8-11.jpg', desc: 'Popularny grys średniej frakcji. Wysoka wytrzymałość mechaniczna.', uses: ['Betony wysokiej klasy', 'Warstwy ścieralne dróg', 'Ogrodnictwo'], fallback: 'https://images.unsplash.com/photo-1588636423579-24b547846c48?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80' },
+            { id: 'grys1116', title: 'Grys 11/16', img: 'Images/Kruszywa/grys_11-16.jpg', desc: 'Gruby grys do zadań specjalnych i ciężkich podbudów.', uses: ['Roboty drogowe', 'Utwardzanie placów', 'Architektura krajobrazu'], fallback: 'https://images.unsplash.com/photo-1518709414768-a88986a455b1?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80' },
+            { id: 'norwes1622', title: 'Kamień Norweski 16/22', img: 'Images/Kruszywa/norwes_16-22.jpg', desc: 'Ekskluzywny kamień o wyjątkowej barwie i trwałości. Import z Norwegii.', uses: ['Dekoracja ogrodów', 'Gabiony', 'Reprezentacyjne podjazdy'], fallback: 'https://images.unsplash.com/photo-1578305081023-44755127022d?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80' },
+            { id: 'norwes1632', title: 'Kamień Norweski 16/32', img: 'Images/Kruszywa/norwes_16-32.jpg', desc: 'Najgrubsza frakcja kamienia norweskiego. Robi ogromne wrażenie wizualne.', uses: ['Wypełnienie gabionów', 'Skalniaki', 'Umocnienia skarp'], fallback: 'https://images.unsplash.com/photo-1525008061280-575865f33d71?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80' },
+        ];
+
+        // 3. Render Grid
+        const grid = document.getElementById('materials-grid');
+        products.forEach(p => {
+            const card = document.createElement('div');
+            card.className = "bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 group cursor-pointer overflow-hidden border border-slate-100 flex flex-col";
+            card.onclick = () => openModal(p.id);
+            card.innerHTML = `
+                <div class="h-48 overflow-hidden relative">
+                    <img src="${p.img}" onerror="this.src='${p.fallback}'" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors"></div>
+                </div>
+                <div class="p-6 flex-grow flex flex-col">
+                    <h3 class="text-xl font-bold text-brand-dark mb-2">${p.title}</h3>
+                    <p class="text-slate-500 text-sm mb-4 line-clamp-2 flex-grow">${p.desc}</p>
+                    <span class="inline-flex items-center text-brand-main font-semibold text-sm group-hover:gap-2 transition-all mt-auto">
+                        Szczegóły <i data-lucide="chevron-right" class="w-4 h-4 ml-1"></i>
+                    </span>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+
+        // 4. Modal Logic
+        const modal = document.getElementById('product-modal');
+        const backdrop = document.getElementById('modal-backdrop');
+        const panel = document.getElementById('modal-panel');
+
+        function openModal(id) {
+            const product = products.find(p => p.id === id);
+            if(!product) return;
+
+            document.getElementById('modal-title').innerText = product.title;
+            document.getElementById('modal-desc').innerText = product.desc;
+            
+            const img = document.getElementById('modal-img');
+            img.src = product.img;
+            img.onerror = () => { img.src = product.fallback; }; // Fallback handler inside modal
+
+            const usesList = document.getElementById('modal-uses');
+            usesList.innerHTML = product.uses.map(u => `<li>${u}</li>`).join('');
+
+            modal.classList.remove('hidden');
+            // Small delay for transition
+            setTimeout(() => {
+                backdrop.classList.remove('opacity-0');
+                panel.classList.remove('opacity-0', 'translate-y-4', 'sm:translate-y-0', 'sm:scale-95');
+            }, 10);
+        }
+
+        function closeModal() {
+            backdrop.classList.add('opacity-0');
+            panel.classList.add('opacity-0', 'translate-y-4', 'sm:translate-y-0', 'sm:scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function scrollToContact() {
+            window.location.href = 'contact.html';
+        }
+
+        // Mobile Menu Logic
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Close modal on click outside
+        modal.addEventListener('click', (e) => {
+            if (e.target === backdrop) closeModal();
+        });
+    </script>
+</body>
+</html>

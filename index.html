@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kruszywo Sp. z o. o. | Wydobycie, Transport, Budowa Dróg</title>
+    <meta name="description" content="Kruszywo Sp. z o.o. z Linii. Lider w wydobyciu i transporcie kruszyw oraz budowie infrastruktury drogowej na Pomorzu.">
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Tailwind CSS (via CDN for standalone usage) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#002851',    // Główny granat
+                            main: '#0099cc',    // Główny niebieski
+                            light: '#00BFFF',   // Jasny błękit
+                            accent: '#ED982A',  // Pomarańczowy akcent
+                            gray: '#F7FDFF',    // Tło sekcji
+                        }
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to right bottom, rgba(0, 40, 81, 0.8), rgba(0, 153, 204, 0.7))",
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts: Inter for modern clean look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="font-sans text-slate-700 antialiased bg-slate-50">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 bg-transparent text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <!-- Zmieniono div z ikoną na tag <img> -->
+                    <!-- Klasa h-12 ogranicza wysokość (nie za duże), w-auto pilnuje proporcji -->
+                    <!-- Klasy brightness-0 invert sprawiają, że logo jest białe na starcie (dla kontrastu z wideo) -->
+                    <img id="nav-logo" 
+                         src="Images/logo.png" 
+                         alt="Kruszywo Sp. z o.o." 
+                         class="h-12 w-auto transition-all duration-300 brightness-0 invert">
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html" class="hover:text-brand-accent transition-colors font-medium text-shadow">Strona Główna</a>
+                    <a href="about.html" class="hover:text-brand-accent transition-colors font-medium text-shadow">O Nas</a>
+                    <a href="service.html" class="hover:text-brand-accent transition-colors font-medium text-shadow">Oferta</a>
+                    <a href="gallery.html" class="hover:text-brand-accent transition-colors font-medium text-shadow">Realizacje</a>
+                    <a href="contact.html" class="bg-brand-accent hover:bg-orange-600 text-white px-5 py-2 rounded-full font-semibold transition-all shadow-md transform hover:scale-105">
+                        Kontakt
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-current hover:text-brand-accent focus:outline-none">
+                        <i data-lucide="menu" class="w-8 h-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white shadow-xl border-t border-gray-100 text-slate-800">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="index.html" class="block px-3 py-3 rounded-md text-base font-medium hover:bg-brand-gray hover:text-brand-main">Strona Główna</a>
+                <a href="about.html" class="block px-3 py-3 rounded-md text-base font-medium hover:bg-brand-gray hover:text-brand-main">O Nas</a>
+                <a href="service.html" class="block px-3 py-3 rounded-md text-base font-medium hover:bg-brand-gray hover:text-brand-main">Oferta</a>
+                <a href="gallery.html" class="block px-3 py-3 rounded-md text-base font-medium hover:bg-brand-gray hover:text-brand-main">Realizacje</a>
+                <a href="contact.html" class="block px-3 py-3 rounded-md text-base font-medium text-brand-accent font-bold">Kontakt</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- Video Background Placeholder -->
+        <div class="absolute inset-0 bg-brand-dark">
+             <!-- Placeholder video logic - normally src="Movies/Projekt_Kruszywo_welcome.mp4" -->
+            <video class="hero-video opacity-40" autoplay loop muted playsinline poster="https://images.unsplash.com/photo-1582234033877-3e404b901594?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80">
+                 <!-- Uncomment in production if video exists -->
+                 <source src="Videos/Projekt_Kruszywo_welcome.mp4" type="video/mp4">
+            </video>
+            <!-- Overlay Gradient -->
+            <!-- <div class="absolute inset-0 bg-hero-pattern opacity-80"></div> -->
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto text-white">
+            <div class="mb-6 inline-block p-3 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 fade-in-up">
+                <span class="text-brand-accent font-bold tracking-wider uppercase text-sm px-2">Od 1989 roku</span>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight fade-in-up delay-100">
+                Solidny partner w <span class="text-brand-light">budownictwie</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-200 mb-10 max-w-2xl mx-auto fade-in-up delay-200">
+                Lider w wydobyciu i transporcie kruszyw oraz kompleksowej budowie infrastruktury drogowej na terenie Pomorza.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 fade-in-up delay-300">
+                <a href="service.html" class="px-8 py-4 bg-brand-main hover:bg-sky-600 text-white rounded font-bold transition-all shadow-lg hover:shadow-brand-main/50 text-center">
+                    Nasza Oferta
+                </a>
+                <a href="contact.html" class="px-8 py-4 bg-transparent border-2 border-white hover:bg-white hover:text-brand-dark text-white rounded font-bold transition-all text-center">
+                    Skontaktuj się
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-white/70">
+            <i data-lucide="chevron-down" class="w-8 h-8"></i>
+        </div>
+    </header>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-brand-gray relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-brand-main font-semibold tracking-wide uppercase text-sm mb-2">Czym się zajmujemy</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-slate-900">Kompleksowe usługi budowlane</h3>
+                <div class="w-20 h-1 bg-brand-accent mx-auto mt-4 rounded"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white rounded-xl shadow-lg p-8 hover:-translate-y-2 transition-transform duration-300 border-b-4 border-brand-main group">
+                    <div class="w-16 h-16 bg-brand-gray rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-main transition-colors">
+                        <i data-lucide="hard-hat" class="w-8 h-8 text-brand-main group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-4">Budowa Dróg</h4>
+                    <p class="text-slate-600 mb-6">
+                        Kompleksowe wykonawstwo dróg, placów i chodników. Od prac ziemnych po nawierzchnie bitumiczne.
+                    </p>
+                    <a href="gallery.html" class="text-brand-main font-semibold flex items-center hover:gap-2 transition-all">
+                        Więcej <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white rounded-xl shadow-lg p-8 hover:-translate-y-2 transition-transform duration-300 border-b-4 border-brand-accent group">
+                    <div class="w-16 h-16 bg-orange-50 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-accent transition-colors">
+                        <i data-lucide="truck" class="w-8 h-8 text-brand-accent group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-4">Transport Kruszyw</h4>
+                    <p class="text-slate-600 mb-6">
+                        Szybki i terminowy transport materiałów sypkich naszą nowoczesną flotą pojazdów ciężarowych.
+                    </p>
+                    <a href="service.html#transport" class="text-brand-accent font-semibold flex items-center hover:gap-2 transition-all">
+                        Więcej <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white rounded-xl shadow-lg p-8 hover:-translate-y-2 transition-transform duration-300 border-b-4 border-brand-main group">
+                    <div class="w-16 h-16 bg-brand-gray rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-main transition-colors">
+                        <i data-lucide="shovel" class="w-8 h-8 text-brand-main group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-900 mb-4">Sprzedaż Kruszyw</h4>
+                    <p class="text-slate-600 mb-6">
+                        Własna żwirownia oferująca piasek, żwir i grys najwyższej jakości do wszelkich zastosowań budowlanych.
+                    </p>
+                    <a href="service.html#materials" class="text-brand-main font-semibold flex items-center hover:gap-2 transition-all">
+                        Więcej <i data-lucide="arrow-right" class="w-4 h-4 ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Part 1: Who we are -->
+            <div class="flex flex-col md:flex-row items-center gap-12 mb-24">
+                <div class="md:w-1/2 relative">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-brand-gray rounded-full -z-10"></div>
+                    <div class="absolute -bottom-4 -right-4 w-32 h-32 bg-brand-accent/10 rounded-full -z-10"></div>
+                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Zespół Kruszywo" class="rounded-lg shadow-2xl w-full h-80 object-cover">
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-bold text-brand-dark mb-6">Kim jesteśmy?</h2>
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+                        Kruszywo Sp. z o. o. to lider w wydobyciu i transporcie kruszyw oraz budowie dróg na terenie Pomorza. 
+                        Dzięki wieloletniemu doświadczeniu i własnej flocie maszyn, jesteśmy w stanie sprostać najbardziej 
+                        wymagającym projektom infrastrukturalnym.
+                    </p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center text-slate-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-brand-main mr-3"></i> Własne złoża kruszyw
+                        </li>
+                        <li class="flex items-center text-slate-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-brand-main mr-3"></i> Nowoczesny park maszynowy
+                        </li>
+                        <li class="flex items-center text-slate-700">
+                            <i data-lucide="check-circle" class="w-5 h-5 text-brand-main mr-3"></i> Terminowość i rzetelność
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Part 2: History (Swapped Order) -->
+            <div class="flex flex-col md:flex-row-reverse items-center gap-12">
+                <div class="md:w-1/2 relative">
+                    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-full border-4 border-brand-gray rounded-lg -z-10 translate-x-4 translate-y-4"></div>
+                    <img src="Images/template_realisation.jpg" alt="Historia firmy" class="rounded-lg shadow-xl w-full h-80 object-cover grayscale hover:grayscale-0 transition-all duration-500">
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-bold text-brand-dark mb-6">Nasza Historia</h2>
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+                        Założyliśmy firmę w <span class="font-bold text-brand-main">1989 roku</span>, zaczynając od sprzedaży piasków z własnej żwirowni. 
+                        W 2011 roku rozszerzyliśmy działalność o roboty drogowe i ziemne. Dziś, jako generalny wykonawca, 
+                        realizujemy inwestycje w całym województwie pomorskim, stale modernizując nasze zaplecze techniczne.
+                    </p>
+                    <a href="about.html" class="inline-flex items-center font-semibold text-brand-dark border-b-2 border-brand-accent hover:text-brand-accent transition-colors">
+                        Poznaj pełną historię
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div>
+                    <h2 class="text-brand-main font-semibold tracking-wide uppercase text-sm mb-2">Kontakt</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-brand-dark mb-6">Porozmawiajmy o Twoim projekcie</h3>
+                    <p class="text-slate-600 mb-10">
+                        Masz pytania dotyczące naszej oferty? Potrzebujesz wyceny kruszywa lub robót drogowych? 
+                        Jesteśmy do Twojej dyspozycji.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 bg-brand-main/10 p-3 rounded-lg">
+                                <i data-lucide="map-pin" class="w-6 h-6 text-brand-main"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-semibold text-slate-800">Adres</h4>
+                                <p class="text-slate-600">ul. Długa 4B<br>84-223 Linia</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 bg-brand-main/10 p-3 rounded-lg">
+                                <i data-lucide="phone" class="w-6 h-6 text-brand-main"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-semibold text-slate-800">Telefon</h4>
+                                <p class="text-slate-600 text-lg font-medium">+48 58 676 80 59</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 bg-brand-main/10 p-3 rounded-lg">
+                                <i data-lucide="mail" class="w-6 h-6 text-brand-main"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-semibold text-slate-800">Email</h4>
+                                <a href="mailto:biuro@kruszywolinia.pl" class="text-brand-main hover:underline">biuro@kruszywolinia.pl</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simple Contact Form -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-brand-accent">
+                    <form>
+                        <div class="mb-4">
+                            <label for="name" class="block text-sm font-medium text-slate-700 mb-1">Imię i Nazwisko</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 border border-slate-300 rounded focus:ring-2 focus:ring-brand-main focus:border-transparent outline-none transition-all">
+                        </div>
+                        <div class="mb-4">
+                            <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 border border-slate-300 rounded focus:ring-2 focus:ring-brand-main focus:border-transparent outline-none transition-all">
+                        </div>
+                        <div class="mb-6">
+                            <label for="message" class="block text-sm font-medium text-slate-700 mb-1">Wiadomość</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-2 border border-slate-300 rounded focus:ring-2 focus:ring-brand-main focus:border-transparent outline-none transition-all"></textarea>
+                        </div>
+                        <button type="button" class="w-full bg-brand-dark text-white py-3 px-6 rounded font-bold hover:bg-slate-800 transition-colors shadow-lg">
+                            Wyślij Wiadomość
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- Stats / Trusted By Section -->
+        <section class="py-16 bg-brand-dark text-white relative overflow-hidden">
+            <!-- Decoration -->
+            <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+            <div class="absolute bottom-0 left-0 w-32 h-32 bg-brand-accent/10 rounded-full translate-y-1/2 -translate-x-1/2"></div>
+    
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-12">
+                    <h3 class="text-2xl md:text-3xl font-bold mb-2">Zaufali nam najlepsi</h3>
+                    <p class="text-slate-300">Współpracujemy z inwestorami i samorządami w całej Polsce</p>
+                </div>
+    
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-white/20">
+                    <div class="p-4">
+                        <div class="text-5xl font-bold text-brand-accent mb-2 font-mono">30+</div>
+                        <div class="text-sm uppercase tracking-wider">Obsłużonych Gmin</div>
+                    </div>
+                    <div class="p-4">
+                        <div class="text-5xl font-bold text-brand-main mb-2 font-mono">150+</div>
+                        <div class="text-sm uppercase tracking-wider">Inwestycji</div>
+                    </div>
+                    <div class="p-4">
+                        <div class="text-5xl font-bold text-white mb-2 font-mono">35</div>
+                        <div class="text-sm uppercase tracking-wider">Lat Doświadczenia</div>
+                    </div>
+                </div>
+    
+                <!-- Partner Logos -->
+            <div class="mt-16 flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-70 hover:opacity-100 transition-opacity duration-500">
+                <!-- Logo 1 -->
+                <div class="group relative">
+                    <img src="Images/logo.png" alt="Partner 1" class="h-10 md:h-12 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-110">
+                </div>
+                <!-- Logo 2 -->
+                <div class="group relative">
+                    <img src="Images/logo.png" alt="Partner 2" class="h-10 md:h-12 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-110">
+                </div>
+                <!-- Logo 3 -->
+                <div class="group relative">
+                    <img src="Images/logo.png" alt="Partner 3" class="h-10 md:h-12 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-110">
+                </div>
+                <!-- Logo 4 -->
+                <div class="group relative">
+                    <img src="Images/logo.png" alt="Partner 4" class="h-10 md:h-12 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-110">
+                </div>
+                <!-- Logo 5 -->
+                <div class="group relative">
+                    <img src="Images/logo.png" alt="Partner 5" class="h-10 md:h-12 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-110">
+                </div>
+            </div>
+            </div>
+        </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 text-center md:text-left">
+                <!-- Column 1 -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4 flex items-center justify-center md:justify-start gap-2">
+                        KRUSZYWO Sp. z o.o.
+                    </h4>
+                    <p class="text-sm">
+                        Profesjonalizm, doświadczenie i nowoczesny sprzęt. </br> Twój zaufany partner na Pomorzu.
+                    </p>
+                </div>
+                <!-- Column 2 -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4">Dane Firmowe</h4>
+                    <p class="text-sm">NIP: 8411348795</p>
+                    <p class="text-sm">ul. Długa 4B, 84-223 Linia</p>
+                </div>
+                <!-- Column 3 -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4">Linki</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="about.html" class="hover:text-brand-main transition-colors">O nas</a></li>
+                        <li><a href="service.html" class="hover:text-brand-main transition-colors">Oferta</a></li>
+                        <li><a href="gallery.html" class="hover:text-brand-main transition-colors">Realizacje</a></li>
+                        <li><a href="contact.html" class="hover:text-brand-main transition-colors">Kariera</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-xs">&copy; 2026 Kruszywo Sp. z o. o. Wszelkie prawa zastrzeżone.</p>
+                <p class="text-xs mt-2 md:mt-0 opacity-50">Projekt: Konrad Grubba</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Navbar Logic (Sticky & Mobile)
+        const navbar = document.getElementById('navbar');
+        const navLogo = document.getElementById('nav-logo'); // Pobieramy element logo
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navbarTextElements = document.querySelectorAll('#navbar a, .navbar-text');
+
+        // Sticky Navbar effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-nav', 'py-2');
+                navbar.classList.remove('bg-transparent', 'py-4', 'text-white');
+                navbar.classList.add('text-slate-800');
+                
+                // LOGO: Usuwamy filtr odwracający kolory (logo wraca do oryginału na białym tle)
+                if(navLogo) navLogo.classList.remove('brightness-0', 'invert');
+
+                // Change links color for visibility on white background
+                navbarTextElements.forEach(el => {
+                    if(!el.classList.contains('bg-brand-accent')) { // Don't change button
+                        el.classList.remove('text-shadow');
+                    }
+                });
+            } else {
+                navbar.classList.remove('glass-nav', 'py-2', 'text-slate-800');
+                navbar.classList.add('bg-transparent', 'py-4', 'text-white');
+                
+                // LOGO: Dodajemy filtr (logo robi się białe na ciemnym tle wideo)
+                if(navLogo) navLogo.classList.add('brightness-0', 'invert');
+
+                navbarTextElements.forEach(el => {
+                   if(!el.classList.contains('bg-brand-accent')) {
+                        el.classList.add('text-shadow');
+                   }
+                });
+            }
+        });
+
+        // Mobile Menu Toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on click
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
